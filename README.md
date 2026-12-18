@@ -48,7 +48,7 @@ Five compact internship projects completed during the AI Automation Engineer int
 
 | Project | Domain | Description | Stack | Status |
 |---|---|---|---|---|
-| TranslateDocs | Document translation | DOCX/PDF document translation application that preserves document structure. Mock translation mode is the default; real providers require API keys. | Python, FastAPI, python-docx, PyMuPDF | Early-stage · Not publicly deployed |
+| TranslateDocs | Document translation | DOCX/PDF document translation application preserving as much readable structure as practical. Mock translation mode is the default; real providers require API keys. | Python, FastAPI, python-docx, PyMuPDF, SQLAlchemy, PostgreSQL | Early-stage · Not publicly deployed |
 | Meeting Prep Agent | Meeting preparation | AI meeting briefing agent using Google Calendar, attendee research from public company websites, and scheduled morning briefings. Public-source attendee research partially implemented due to free API limitations. | Python, FastAPI, Supabase PostgreSQL, LangChain, Gemini | Implemented locally · Not deployed · Demo recorded |
 | Study Buddy | Study assistance | Web-based study assistant with document uploads, quiz generation and AI explanations grounded in study materials. Not a Telegram or WhatsApp bot. | React, TypeScript, Vite, Express, Tailwind CSS | Implemented · Web MVP |
 | Trade Whale Alert Bot | Blockchain monitoring | Ethereum whale transfer monitoring system supporting ETH/ERC-20 transfers, USD thresholds, exchange classification and Telegram alert integration. | Node.js, TypeScript, Express, React, SQLite, Alchemy, CoinGecko, Telegram | Implemented locally · Local-first · Not publicly deployed |
