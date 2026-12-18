@@ -37,7 +37,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+*,::before,::after{box-sizing:border-box;margin:0;padding:0}
 :root{
   color-scheme:light;
   --paper:#EAE9E1; --surface:#F5F4EF; --surface-2:#E0DFD6;
@@ -209,6 +209,24 @@ html[data-theme="dark"] .theme-toggle .icon-sun{display:block}
   .badges{margin-left:0;width:100%}
   .stat{padding:14px 4px 12px}
 }
+
+/* ── ADDITIONAL PROJECTS CARDS ── */
+.additional-cards{display:grid;grid-template-columns:repeat(1,minmax(0,1fr));gap:16px;margin-top:8px}
+@media(min-width:600px){.additional-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}}
+@media(min-width:960px){.additional-cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}}
+.additional-panel{min-width:0;background:var(--surface);border:1px solid var(--border);border-radius:4px;padding:24px 24px 20px;margin-bottom:0}
+.additional-panel .panel-head{margin-bottom:14px;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;gap:4px 0}
+.additional-panel .panel-idx{grid-row:1;grid-column:1}
+.additional-panel .panel-head h3{font-size:clamp(17px,2vw,20px);margin:0;grid-row:1;grid-column:2}
+.additional-panel .panel-head .badges{grid-row:2;grid-column:1/-1;justify-self:start;margin-left:0}
+.additional-panel .panel-lead{font-size:14px;line-height:1.6;color:var(--ink2);max-width:none;margin-bottom:14px}
+.additional-panel .panel-cols{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
+.additional-panel .panel-cols h4{font-size:10.5px;font-weight:500;letter-spacing:.13em;text-transform:uppercase;color:var(--ink3);margin:0 0 4px}
+.additional-panel .panel-cols p{font-size:13.5px;line-height:1.6;color:var(--ink2);margin:0;max-width:none}
+.additional-panel .stats{display:none}
+.additional-panel .panel-foot{flex-direction:column;gap:12px;align-items:flex-start}
+.additional-panel .panel-links{flex-direction:column;gap:6px;align-items:flex-start}
+.note-inline{font-size:12px;color:var(--ink3);font-style:italic}
 
 /* ── CASE DETAILS ── */
 .case-details{margin:0 0 28px;border-top:1px solid var(--border-soft);padding-top:18px}
@@ -417,7 +435,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;f
             <a class="award-ig" href="https://www.instagram.com/p/DdHenu_kbxJ/" target="_blank" rel="noopener noreferrer">Official announcement on Instagram ↗</a>
           </div>
           <figure class="award-side">
-            <button type="button" class="award-poster" aria-label="Open full-size AI Seerathon 2026 winner poster" onclick="window.open('assets/hakathon winner poster.jpeg', '_blank')">
+            <button type="button" class="award-poster" aria-label="Open full-size AI Seerathon 2026 winner poster" onclick="window.open('assets/hakathon%20winner%20poster.jpeg', '_blank')">
               <img src="assets/hakathon%20winner%20poster.jpeg" alt="Official AI Seerathon 2026 winner poster announcing Adeel Waseem as winner in the AI Chatbot category" width="1280" height="1600">
             </button>
             <figcaption class="award-cap">Official winner announcement — AI Chatbot category</figcaption>
@@ -600,11 +618,199 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;f
     </div>
   </section>
 
+  <!-- ADDITIONAL PROJECTS -->
+  <section id="additional-projects" class="sec" aria-labelledby="additional-projects-heading">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-idx" aria-hidden="true">02 /</span>
+        <h2 id="additional-projects-heading">Additional Projects</h2>
+        <span class="sec-rule" aria-hidden="true"></span>
+      </div>
+      <p class="sec-intro">Internship projects completed during the AI Automation Engineer internship at Think AI Works (remote, 2026). Each covers a distinct workflow domain. Application behavior was validated through testing, documentation, and demonstrations.</p>
+      <div class="additional-cards">
+
+        <!-- TranslateDocs -->
+        <article class="panel additional-panel">
+          <header class="panel-head">
+            <span class="panel-idx" aria-hidden="true">01</span>
+            <h3>TranslateDocs</h3>
+            <div class="badges">
+              <span class="badge b-progress">Early stage · Mock mode default</span>
+            </div>
+          </header>
+          <p class="panel-lead">DOCX/PDF document translation application that preserves document structure. Mock translation mode is the default; real providers require API keys.</p>
+          <div class="panel-cols">
+            <div>
+              <h4 class="meta-label">Problem</h4>
+              <p>Manual document translation is slow and inconsistent; teams need automated, language-aware translation with structure preservation.</p>
+            </div>
+            <div>
+              <h4 class="meta-label">What was built</h4>
+              <p>A FastAPI application that uploads DOCX and PDF documents, translates them through configurable providers (mock, Gemini, OpenAI, Anthropic, OpenAI-compatible), and lets users poll job status and download output.</p>
+            </div>
+          </div>
+          <footer class="panel-foot">
+            <ul class="tags">
+              <li class="tag">Python</li>
+              <li class="tag">FastAPI</li>
+              <li class="tag">python-docx</li>
+              <li class="tag">PyMuPDF</li>
+              <li class="tag">SQLAlchemy</li>
+            </ul>
+            <div class="panel-links">
+              <a href="https://github.com/syed-adeel872/taw-python-translatedocs" target="_blank" rel="noopener noreferrer" class="plink">GitHub repository ↗</a>
+              <span class="note-inline">Internship project · 2026 · Not publicly deployed</span>
+            </div>
+          </footer>
+        </article>
+
+        <!-- Meeting Prep Agent -->
+        <article class="panel additional-panel">
+          <header class="panel-head">
+            <span class="panel-idx" aria-hidden="true">02</span>
+            <h3>Meeting Prep Agent</h3>
+            <div class="badges">
+              <span class="badge b-progress">Implemented · Not deployed</span>
+            </div>
+          </header>
+          <p class="panel-lead">AI meeting briefing agent using Google Calendar, attendee research from public company websites, and scheduled morning briefings.</p>
+          <div class="panel-cols">
+            <div>
+              <h4 class="meta-label">Problem</h4>
+              <p>Executives enter meetings without concise context about attendees, agenda, or preparation points.</p>
+            </div>
+            <div>
+              <h4 class="meta-label">What was built</h4>
+              <p>A FastAPI agent that reads Google Calendar events, researches attendees from public company websites, generates briefings with LangChain, and persists to Supabase PostgreSQL with pgvector.</p>
+            </div>
+          </div>
+          <footer class="panel-foot">
+            <ul class="tags">
+              <li class="tag">Python</li>
+              <li class="tag">FastAPI</li>
+              <li class="tag">Supabase</li>
+              <li class="tag">LangChain</li>
+              <li class="tag">Gemini</li>
+            </ul>
+            <div class="panel-links">
+              <span class="note-inline">Internship project · 2026 · Not deployed · Demo recorded · Public-source attendee research partially implemented due to free API limitations</span>
+            </div>
+          </footer>
+        </article>
+
+        <!-- Study Buddy -->
+        <article class="panel additional-panel">
+          <header class="panel-head">
+            <span class="panel-idx" aria-hidden="true">03</span>
+            <h3>Study Buddy</h3>
+            <div class="badges">
+              <span class="badge b-progress">Implemented · Web MVP</span>
+            </div>
+          </header>
+          <p class="panel-lead">Web-based study assistant with document uploads, quiz generation and AI explanations grounded in study materials. Not a Telegram or WhatsApp bot.</p>
+          <div class="panel-cols">
+            <div>
+              <h4 class="meta-label">Problem</h4>
+              <p>Students need structured support for organizing study materials, tracking progress, and reviewing course content.</p>
+            </div>
+            <div>
+              <h4 class="meta-label">What was built</h4>
+              <p>A React and TypeScript web MVP with an Express backend. Users upload PDF/DOCX/TXT/MD/RTF notes, generate AI-powered multiple-choice quizzes, and receive explanations with source citations from their uploaded content.</p>
+            </div>
+          </div>
+          <footer class="panel-foot">
+            <ul class="tags">
+              <li class="tag">React</li>
+              <li class="tag">TypeScript</li>
+              <li class="tag">Vite</li>
+              <li class="tag">Express</li>
+              <li class="tag">Tailwind CSS</li>
+            </ul>
+            <div class="panel-links">
+              <span class="note-inline">Internship project · 2026 · Web MVP</span>
+            </div>
+          </footer>
+        </article>
+
+        <!-- Trade Whale Alert Bot -->
+        <article class="panel additional-panel">
+          <header class="panel-head">
+            <span class="panel-idx" aria-hidden="true">04</span>
+            <h3>Trade Whale Alert Bot</h3>
+            <div class="badges">
+              <span class="badge b-progress">Implemented · Local-first</span>
+            </div>
+          </header>
+          <p class="panel-lead">Ethereum whale transfer monitoring system supporting ETH/ERC-20 transfers, USD thresholds, exchange classification and Telegram alert integration.</p>
+          <div class="panel-cols">
+            <div>
+              <h4 class="meta-label">Problem</h4>
+              <p>Tracking significant blockchain trading activity manually is impractical; users need automated alerts for large on-chain movements.</p>
+            </div>
+            <div>
+              <h4 class="meta-label">What was built</h4>
+              <p>A Node.js/TypeScript monitoring system that polls Alchemy for Ethereum Mainnet blocks, classifies ERC-20 and native ETH transfers, filters by configurable USD thresholds, matches exchange wallets, persists to SQLite, and posts qualified alerts to Telegram.</p>
+            </div>
+          </div>
+          <footer class="panel-foot">
+            <ul class="tags">
+              <li class="tag">Node.js</li>
+              <li class="tag">TypeScript</li>
+              <li class="tag">Express</li>
+              <li class="tag">React</li>
+              <li class="tag">SQLite</li>
+              <li class="tag">Telegram</li>
+            </ul>
+            <div class="panel-links">
+              <span class="note-inline">Internship project · 2026 · Local-first · Not publicly deployed</span>
+            </div>
+          </footer>
+        </article>
+
+        <!-- RecallRadar -->
+        <article class="panel additional-panel">
+          <header class="panel-head">
+            <span class="panel-idx" aria-hidden="true">05</span>
+            <h3>RecallRadar</h3>
+            <div class="badges">
+              <span class="badge b-progress">Implemented · SMS/email mocked</span>
+            </div>
+          </header>
+          <p class="panel-lead">Clinic patient recall and campaign management system for identifying overdue patients and tracking recall workflows. SMS/email delivery is mocked by default.</p>
+          <div class="panel-cols">
+            <div>
+              <h4 class="meta-label">Problem</h4>
+              <p>Clinics need structured workflows for patient recall campaigns and outreach coordination.</p>
+            </div>
+            <div>
+              <h4 class="meta-label">What was built</h4>
+              <p>A FastAPI application with patient and care-plan management, overdue detection using grace days and clinic timezone, campaign creation and dispatch, consent and opt-out enforcement, and appointment booking attribution.</p>
+            </div>
+          </div>
+          <footer class="panel-foot">
+            <ul class="tags">
+              <li class="tag">Python</li>
+              <li class="tag">FastAPI</li>
+              <li class="tag">SQLAlchemy</li>
+              <li class="tag">PostgreSQL</li>
+              <li class="tag">SQLite</li>
+            </ul>
+            <div class="panel-links">
+              <a href="https://recallradar-clinic.vercel.app" target="_blank" rel="noopener noreferrer" class="plink">Deployment · Authentication required ↗</a>
+              <span class="note-inline">Internship project · 2026 · SMS/email mocked · Behind auth wall</span>
+            </div>
+          </footer>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
   <!-- HOW I WORK -->
   <section id="workflow" class="sec band" aria-labelledby="workflow-heading">
     <div class="wrap">
       <div class="sec-head">
-        <span class="sec-idx" aria-hidden="true">02 /</span>
+        <span class="sec-idx" aria-hidden="true">03 /</span>
         <h2 id="workflow-heading">How I Work</h2>
         <span class="sec-rule" aria-hidden="true"></span>
       </div>
@@ -646,7 +852,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;f
   <section id="experience" class="sec" aria-labelledby="experience-heading">
     <div class="wrap">
       <div class="sec-head">
-        <span class="sec-idx" aria-hidden="true">03 /</span>
+        <span class="sec-idx" aria-hidden="true">04 /</span>
         <h2 id="experience-heading">Experience</h2>
         <span class="sec-rule" aria-hidden="true"></span>
       </div>
@@ -682,13 +888,18 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;f
       <div class="xp-grid">
         <aside class="xp-aside">
           <span class="xp-label">Intern</span>
-          <span class="xp-dur">Remote · 2026</span>
+          <span class="xp-dur">Remote · Oct–Dec 2026</span>
         </aside>
         <div class="xp-body">
           <h3>AI Automation Engineer Intern — Think AI Works</h3>
+          <p class="xp-sub">Completed five assigned practical project implementations across document processing, meeting intelligence, AI-powered study assistance, blockchain monitoring and healthcare recall workflows.</p>
           <ul class="xp-list">
-            <li>Completed five practical projects: TranslateDocs, Meeting Prep, Study Buddy, Whale Alert, and RecallRadar, covering document translation, meeting preparation, study assistance, blockchain alerts, and clinic recall/campaign workflows.</li>
-            <li>Validated application behavior through testing, documentation, and demonstrations.</li>
+            <li>Technical research and feasibility assessment</li>
+            <li>Requirements analysis and architecture planning</li>
+            <li>Technology selection and API/database integrations</li>
+            <li>AI-assisted implementation orchestration</li>
+            <li>Testing, debugging and implementation review</li>
+            <li>Documentation, progress reporting and demo preparation</li>
           </ul>
         </div>
       </div>
@@ -697,7 +908,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;f
   <section id="skills" class="sec" aria-labelledby="skills-heading">
     <div class="wrap">
       <div class="sec-head">
-        <span class="sec-idx" aria-hidden="true">04 /</span>
+        <span class="sec-idx" aria-hidden="true">05 /</span>
         <h2 id="skills-heading">Technical Skills</h2>
         <span class="sec-rule" aria-hidden="true"></span>
       </div>
@@ -772,7 +983,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;f
   <section id="training" class="sec" aria-labelledby="training-heading">
     <div class="wrap">
       <div class="sec-head">
-        <span class="sec-idx" aria-hidden="true">05 /</span>
+        <span class="sec-idx" aria-hidden="true">06 /</span>
         <h2 id="training-heading">Education &amp; Training</h2>
         <span class="sec-rule" aria-hidden="true"></span>
       </div>
@@ -805,7 +1016,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;f
   <section id="contact" class="sec" aria-labelledby="contact-heading">
     <div class="wrap">
       <div class="sec-head">
-        <span class="sec-idx" aria-hidden="true">06 /</span>
+        <span class="sec-idx" aria-hidden="true">07 /</span>
         <h2 id="contact-heading">Contact</h2>
         <span class="sec-rule" aria-hidden="true"></span>
       </div>
